@@ -1,0 +1,122 @@
+/* Adjudica Theme - Centralized Design System */
+/* Font: Poppins | Colors: B46B83 (49%), 8C4E82 (63%), 5F2F7B (83%), 2F1942 (100%) */
+
+:root {
+  /* Brand Colors - Purple Gradient Palette */
+  --color-primary-49: #B46B83;   /* Rose Purple - 49% intensity */
+  --color-primary-63: #8C4E82;   /* Medium Purple - 63% intensity */
+  --color-primary-83: #5F2F7B;   /* Dark Purple - 83% intensity */
+  --color-primary-100: #2F1942;  /* Deep Purple - 100% intensity */
+  
+  /* Semantic Color Mapping */
+  --color-primary: var(--color-primary-83);
+  --color-primary-light: var(--color-primary-49);
+  --color-primary-dark: var(--color-primary-100);
+  --color-accent: var(--color-primary-63);
+  
+  /* Background Colors */
+  --background: #ffffff;
+  --background-secondary: #f8f9fa;
+  --background-tertiary: #f0f1f3;
+  
+  /* Foreground Colors */
+  --foreground: #1a1a1a;
+  --foreground-secondary: #666666;
+  --foreground-muted: #999999;
+  
+  /* Border Colors */
+  --border: #e5e7eb;
+  --border-focus: var(--color-primary-63);
+  
+  /* Success, Warning, Error States */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+  
+  /* Typography */
+  --font-family-primary: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  
+  /* Font Sizes */
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.25rem;     /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: 1.875rem;   /* 30px */
+  --font-size-4xl: 2.25rem;    /* 36px */
+  --font-size-5xl: 3rem;       /* 48px */
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+  
+  /* Border Radius */
+  --radius-sm: 0.25rem;    /* 4px */
+  --radius-md: 0.5rem;     /* 8px */
+  --radius-lg: 0.75rem;    /* 12px */
+  --radius-xl: 1rem;       /* 16px */
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(47, 25, 66, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(47, 25, 66, 0.1), 0 2px 4px -1px rgba(47, 25, 66, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(47, 25, 66, 0.1), 0 4px 6px -2px rgba(47, 25, 66, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(47, 25, 66, 0.1), 0 10px 10px -5px rgba(47, 25, 66, 0.04);
+  
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Z-Index Layers */
+  --z-dropdown: 1000;
+  --z-modal: 1050;
+  --z-tooltip: 1100;
+}
+
+/* Dark Mode Theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f0a1a;
+    --background-secondary: #1a1326;
+    --background-tertiary: #241a33;
+    
+    --foreground: #f5f3f7;
+    --foreground-secondary: #d1c9db;
+    --foreground-muted: #9b91a8;
+    
+    --border: #2d2340;
+    --border-focus: var(--color-primary-49);
+  }
+}
+
+/* Utility Classes */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--color-primary-49) 0%, var(--color-primary-63) 33%, var(--color-primary-83) 66%, var(--color-primary-100) 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary-49), var(--color-primary-83));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
