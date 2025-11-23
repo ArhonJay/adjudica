@@ -4,10 +4,10 @@ import { VotingPanel } from "@/components/juror/VotingPanel";
 import { StakingPanel } from "@/components/juror/StakingPanel";
 import { EvidenceUpload } from "@/components/juror/EvidenceUpload";
 import { JurorStats } from "@/components/juror/JurorStats";
-import { useAccount } from "wagmi";
+import { useWallet } from "@/hooks/useWallet";
 
 export default function JurorPage() {
-  const { address, isConnected } = useAccount();
+  const { address, isConnected } = useWallet();
 
   if (!isConnected) {
     return (

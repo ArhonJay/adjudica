@@ -8,11 +8,11 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getJurorProfile, saveJurorProfile, updateJurorStake } from "@/lib/storage/localStorage";
 import { JurorProfile, JurorStatus } from "@/types/juror";
-import { useAccount } from "wagmi";
+import { useWallet } from "@/hooks/useWallet";
 import { MOCK_JURORS } from "@/lib/constants/mockData";
 
 export function StakingPanel() {
-  const { address } = useAccount();
+  const { address } = useWallet();
   const [profile, setProfile] = useState<JurorProfile | null>(null);
   const [stakeAmount, setStakeAmount] = useState("");
   const [lockDuration, setLockDuration] = useState("90");

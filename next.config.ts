@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Empty turbopack config to silence Next.js 16 warning
+  // The webpack config below is still needed for pino externalization
+  turbopack: {},
+  
   webpack: (config, { isServer }) => {
     // Externalize pino and related packages on server
     if (isServer) {

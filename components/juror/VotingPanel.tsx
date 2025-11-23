@@ -11,10 +11,10 @@ import { getSavedDisputes } from "@/lib/storage/localStorage";
 import { saveJurorVote, getJurorProfile } from "@/lib/storage/localStorage";
 import { Dispute } from "@/types/dispute";
 import { VoteDecision, JurorVote } from "@/types/juror";
-import { useAccount } from "wagmi";
+import { useWallet } from "@/hooks/useWallet";
 
 export function VotingPanel() {
-  const { address } = useAccount();
+  const { address } = useWallet();
   const [disputes, setDisputes] = useState<Dispute[]>([]);
   const [selectedDispute, setSelectedDispute] = useState<string>("");
   const [decision, setDecision] = useState<VoteDecision>("approve");

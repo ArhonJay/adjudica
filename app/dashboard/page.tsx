@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useAccount } from "wagmi";
+import { useWallet } from "@/hooks/useWallet";
 import {
   BarChart3,
   TrendingUp,
@@ -33,7 +33,7 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export default function DashboardPage() {
-  const { address, isConnected } = useAccount();
+  const { address, isConnected } = useWallet();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [activities, setActivities] = useState<UserActivity[]>([]);
   const [quickActions, setQuickActions] = useState<QuickAction[]>([]);

@@ -1,18 +1,19 @@
 "use client";
 
-import { useAccount, useBalance, useDisconnect } from "wagmi";
+import { useCurrentAccount, useDisconnectWallet } from "@mysten/dapp-kit";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Copy, ExternalLink, LogOut } from "lucide-react";
+import { useWallet } from "@/hooks/useWallet";
+import { useNetworkVariable } from "@/lib/sui/config";
 
 export function WalletInfo() {
-  const { address, isConnected, chain } = useAccount();
-  const { data: balance } = useBalance({
-    address: address,
-  });
-  const { disconnect } = useDisconnect();
+  const account = useCurrentAccount();
+  const { balance } = useWallet();
+  const { mutate: disconnect } = useDisconnectWallet();
+  const explorerUrl = useNetworkVariable("explorerUrl");
 
-  if (!isConnected || !address) {
+  if (!account?.address) {
     return (
       <Card>
         <CardHeader>
@@ -21,7 +22,7 @@ export function WalletInfo() {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            Connect your wallet to see your information
+            Connect your SUI wallet to see your information
           </p>
         </CardContent>
       </Card>
@@ -29,20 +30,18 @@ export function WalletInfo() {
   }
 
   const copyAddress = () => {
-    navigator.clipboard.writeText(address);
+    navigator.clipboard.writeText(account.address);
   };
 
   const openExplorer = () => {
-    if (chain?.blockExplorers?.default) {
-      window.open(`${chain.blockExplorers.default.url}/address/${address}`, "_blank");
-    }
+    window.open(`${explorerUrl}/account/${account.address}`, "_blank");
   };
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Wallet Information</CardTitle>
-        <CardDescription>Connected to {chain?.name || "Unknown Network"}</CardDescription>
+        <CardDescription>Connected to SUI Network</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
@@ -50,7 +49,7 @@ export function WalletInfo() {
             <span className="text-sm text-muted-foreground">Address:</span>
             <div className="flex items-center gap-2">
               <span className="text-sm font-mono">
-                {address.slice(0, 6)}...{address.slice(-4)}
+                {account.address.slice(0, 6)}...{account.address.slice(-4)}
               </span>
               <Button
                 variant="ghost"
@@ -60,16 +59,14 @@ export function WalletInfo() {
               >
                 <Copy className="h-3 w-3" />
               </Button>
-              {chain?.blockExplorers && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7"
-                  onClick={openExplorer}
-                >
-                  <ExternalLink className="h-3 w-3" />
-                </Button>
-              )}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7"
+                onClick={openExplorer}
+              >
+                <ExternalLink className="h-3 w-3" />
+              </Button>
             </div>
           </div>
 
@@ -77,14 +74,14 @@ export function WalletInfo() {
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">Balance:</span>
               <span className="text-sm font-medium">
-                {parseFloat(balance.formatted).toFixed(4)} {balance.symbol}
+                {balance.formatted} {balance.symbol}
               </span>
             </div>
           )}
 
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">Network:</span>
-            <span className="text-sm font-medium">{chain?.name}</span>
+            <span className="text-sm font-medium">SUI</span>
           </div>
         </div>
 

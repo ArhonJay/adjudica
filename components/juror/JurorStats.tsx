@@ -5,10 +5,10 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { getJurorProfile, getVotingStats } from "@/lib/storage/localStorage";
 import { JurorProfile, VotingStats } from "@/types/juror";
-import { useAccount } from "wagmi";
+import { useWallet } from "@/hooks/useWallet";
 
 export function JurorStats() {
-  const { address } = useAccount();
+  const { address } = useWallet();
   const [profile, setProfile] = useState<JurorProfile | null>(null);
   const [stats, setStats] = useState<VotingStats | null>(null);
 
